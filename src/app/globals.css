@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Values taken from the live site's computed styles. */
+  --background: #0f1729; /* hsl(222 47% 11%) */
+  --foreground: #f8fafc; /* hsl(210 40% 98%) */
+  --border-color: #202937;
+}
+
+/* Tailwind v4 defaults borders to currentColor; the original (v3) used the theme border colour. */
+*,
+::before,
+::after {
+  border-color: var(--border-color);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- GRID Chain ----------
+   Base (mobile / reduced motion): chapters stack, each with its own figure; nothing pinned or animated.
+   Enhanced (>=900px, motion allowed): sticky image beside the chapters, crossfade, progress lines. */
+.gc-index-bar,
+.gc-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.gc-bar {
+  opacity: 0.8;
+}
+.gc-visual {
+  display: none;
+}
+.gc-chapters {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 52rem;
+}
+.gc {
+  --gc-top: 81px;
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .gc-index {
+    position: sticky;
+    top: var(--gc-top);
+    z-index: 30;
+    backdrop-filter: blur(12px);
+  }
+  .gc-chain {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .gc-visual {
+    display: block;
+    order: 2;
+    position: sticky;
+    top: calc(var(--gc-top) + 56px + 20px);
+    height: calc(100svh - var(--gc-top) - 56px - 40px);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: #000;
+  }
+  .gc-chapters {
+    gap: 0;
+    max-width: none;
+  }
+  .gc-chapter {
+    min-height: calc(100svh - var(--gc-top) - 56px);
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    opacity: 0.45;
+    transition: opacity 0.5s;
+  }
+  .gc-chapter[data-active="true"] {
+    opacity: 1;
+  }
+  .gc-chapter > * {
+    width: 100%;
+  }
+  .gc-fig {
+    display: none;
+  }
+  .gc-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .gc-layer[data-on="true"] {
+    opacity: 1;
+  }
+  .gc-img {
+    transform: scale(1.04);
+    transition: transform 6s ease-out;
+  }
+  .gc-layer[data-on="true"] .gc-img {
+    transform: scale(1);
+  }
+  .gc-chapter[data-active="true"] .gc-title {
+    animation: gc-type 0.7s steps(14) both;
+  }
+  /* anchors must clear the fixed header and the sticky index */
+  .gc-chapter {
+    scroll-margin-top: calc(var(--gc-top) + 56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc *,
+  .gc *::before,
+  .gc *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes gc-type {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
