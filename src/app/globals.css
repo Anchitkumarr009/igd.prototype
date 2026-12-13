@@ -109,7 +109,7 @@ button {
     min-height: calc(100svh - var(--gc-top) - 56px);
     display: flex;
     align-items: center;
-    padding: 1rem 0;
+    padding: 20px 0;
     opacity: 0.45;
     transition: opacity 0.5s;
   }
@@ -118,6 +118,13 @@ button {
   }
   .gc-chapter > * {
     width: 100%;
+  }
+  /* text card matches the pinned image's height */
+  .gc-card {
+    min-height: calc(100svh - var(--gc-top) - 56px - 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .gc-fig {
     display: none;
