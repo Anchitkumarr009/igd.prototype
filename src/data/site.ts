@@ -357,10 +357,31 @@ export const productsSection = {
       ],
     },
     {
-      title: "GAJA & JAGA MAX",
-      description:
-        "A paired UAV capability for aerial logistics, persistent surveillance, route reconnaissance, and mission-critical border operations.",
-      columns: 2,
+      title: "JAGA MAX",
+      description: "Persistent ISR quadcopter",
+      columns: 1,
+      products: [
+        {
+          slug: "ig-jaga-max",
+          name: "JAGA MAX",
+          tag: "Persistent ISR quadcopter",
+          status: "OPERATIONAL",
+          icon: "eye",
+          description:
+            "An ISR quadcopter platform delivering persistent, real-time intelligence, surveillance, and reconnaissance for mission-critical border security.",
+          specs: [
+            { label: "Platform Type", value: "ISR Quadcopter" },
+            { label: "Range", value: "20 km" },
+          ],
+          image: tile("ig-jaga-max"),
+          imageAlt: "JAGA MAX",
+        },
+      ],
+    },
+    {
+      title: "GAJA",
+      description: "Heavy-lift logistics UAV",
+      columns: 1,
       products: [
         {
           slug: "ig-gaja",
@@ -376,21 +397,6 @@ export const productsSection = {
           ],
           image: tile("ig-gaja"),
           imageAlt: "GAJA",
-        },
-        {
-          slug: "ig-jaga-max",
-          name: "JAGA MAX",
-          tag: "Persistent ISR quadcopter",
-          status: "OPERATIONAL",
-          icon: "eye",
-          description:
-            "An ISR quadcopter platform delivering persistent, real-time intelligence, surveillance, and reconnaissance for mission-critical border security.",
-          specs: [
-            { label: "Platform Type", value: "ISR Quadcopter" },
-            { label: "Range", value: "20 km" },
-          ],
-          image: tile("ig-jaga-max"),
-          imageAlt: "JAGA MAX",
         },
       ],
     },
