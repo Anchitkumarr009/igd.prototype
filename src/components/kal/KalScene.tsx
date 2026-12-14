@@ -1,38 +1,10 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
+import { Environment, Grid, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import { Component, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-
-/* ------------------------------------------------------------------ */
-/* Tunable values (also documented in src/components/kal/README.md)    */
-/* ------------------------------------------------------------------ */
-
-export type Keyframe = { p: number; pos: [number, number, number]; look: [number, number, number] };
-
-/** Camera path. p = scroll progress (0..1). Eased between neighbours. */
-export const KEYFRAMES: Keyframe[] = [
-  { p: 0.0, pos: [0, 0.4, 7.5], look: [0, 0, 0] }, // wide shot
-  { p: 0.33, pos: [6.5, 0.6, 2.5], look: [0, 0, 0] }, // side profile
-  { p: 0.66, pos: [-2.4, 0.5, 3.0], look: [-1.3, 0, 0] }, // nose close-up
-  { p: 1.0, pos: [0, 6.8, 1.0], look: [0, 0, 0] }, // top-down
-];
-/** Fewer keyframes on small screens. */
-export const MOBILE_KEYFRAMES: Keyframe[] = [KEYFRAMES[0], KEYFRAMES[1], KEYFRAMES[3]];
-
-export const ROTATION_Y: [number, number] = [-0.6, 0.8]; // radians at p=0 and p=1
-export const SMOOTHING = 0.08; // lerp factor toward the real scroll progress
-export const MODEL_SIZE = 4; // model is auto-fitted to this many world units wide
-
-/** Model-space points that hotspot rings are pinned to, plus the progress range where each is visible. */
-export const HOTSPOTS = [
-  { point: [-1.3, 0.27, 0.0] as [number, number, number], range: [0.05, 0.4] as [number, number] }, // nose flag
-  { point: [0.7, 0.12, -1.0] as [number, number, number], range: [0.3, 0.7] as [number, number] }, // KAL wing marking
-  { point: [1.65, 0.0, 0.0] as [number, number, number], range: [0.6, 0.95] as [number, number] }, // engine / propeller
-];
-
-const ease = (t: number) => t * t * (3 - 2 * t); // smoothstep
+import { ease, HOTSPOTS, KEYFRAMES, MODEL_SIZE, MOBILE_KEYFRAMES, ROTATION_Y, SMOOTHING, type Keyframe } from "./config";
 
 /* ------------------------------------------------------------------ */
 /* Model                                                                */
@@ -261,7 +233,21 @@ export default function KalScene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       className="!absolute inset-0"
     >
+      <fog attach="fog" args={["#000000", 10, 26]} />
       <Lights />
+      <Grid
+        position={[0, -0.62, 0]}
+        args={[40, 40]}
+        infiniteGrid
+        cellSize={0.5}
+        sectionSize={2.5}
+        cellThickness={0.4}
+        sectionThickness={0.9}
+        cellColor="#262626"
+        sectionColor="#ffb020"
+        fadeDistance={18}
+        fadeStrength={1.6}
+      />
       <Rig progress={progress} keyframes={mobile ? MOBILE_KEYFRAMES : KEYFRAMES} hotspotEls={hotspotEls} showHotspots={!mobile}>
         <KalModel modelUrl={modelUrl} />
       </Rig>

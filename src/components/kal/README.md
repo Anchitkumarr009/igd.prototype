@@ -8,7 +8,7 @@ Used only on `/products/ig-kal`. Other product pages are unchanged.
   Without WebGL or with reduced motion the static cutout image is shown.
 - `public/videos/kal-intro.mp4` – looping muted intro clip. If missing, the product image is used.
 
-## Tweakable values (`KalScene.tsx`)
+## Tweakable values (`config.ts`)
 Camera path (`KEYFRAMES`, eased with smoothstep between neighbours):
 
 | p    | camera position   | look at         | shot         |
@@ -26,3 +26,8 @@ Camera path (`KEYFRAMES`, eased with smoothstep between neighbours):
   Set these to real points on your model once `kal.glb` exists.
 
 Scroll wrapper height is `h-[300vh]` in `ScrollSections.tsx`.
+
+## HUD (scroll stage)
+Tactical HUD overlay in `ScrollSections.tsx`: grid, corner brackets, shot list (names in `SHOT_NAMES`), HDG/SCAN readout,
+and hotspot callouts (`label` + `ref` in `HOTSPOTS`). Accent colour is `--kal-accent` (`#ffb020`) on the stage wrapper and the
+loader; the ground grid colour is `sectionColor` in `KalScene.tsx`.
