@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,6 +5,7 @@ import { ArrowDown, ArrowLeft } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
+import { ProductInteractive } from "@/components/ProductInteractive";
 import { Reveal } from "@/components/Reveal";
 import { productsSection, type Product, type ProductGroup } from "@/data/site";
 
@@ -56,20 +56,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* Full-width rounded visual */}
-        <section id="visual" className="px-8 mt-16 md:mt-20 scroll-mt-20">
-          <Reveal inView y={30}>
-            <Image
-              src={product.image}
-              alt={product.imageAlt}
-              width={1536}
-              height={850}
-              sizes="100vw"
-              priority
-              className="w-full aspect-[16/9] object-cover rounded-[4px]"
-            />
-          </Reveal>
-        </section>
+        <ProductInteractive product={product} />
 
         {/* Numbered qualities, "01 / 04" style */}
         <section className="px-8 mt-24 md:mt-40">
