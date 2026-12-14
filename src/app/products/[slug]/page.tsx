@@ -2,6 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowDown, ArrowLeft } from "lucide-react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { ScrollSections } from "@/components/kal/ScrollSections";
+import { SmoothScroll } from "@/components/kal/SmoothScroll";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -26,6 +30,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = findProduct(slug);
   if (!product) notFound();
+
+  if (product.slug === "ig-kal") {
+    // 3D model and intro video are optional drop-in files; the page falls back to the cutout / image.
+    const pub = (f: string) => existsSync(join(process.cwd(), "public", f));
+    return (
+      <div className="min-h-screen flex flex-col bg-black text-white">
+        <Header />
+        <main className="flex-1 pt-16">
+          <SmoothScroll>
+            <ScrollSections
+              product={product}
+              modelUrl={pub("models/kal.glb") ? "/models/kal.glb" : null}
+              videoUrl={pub("videos/kal-intro.mp4") ? "/videos/kal-intro.mp4" : null}
+            />
+          </SmoothScroll>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   const qualities = [
     { label: "Status", value: product.status },
