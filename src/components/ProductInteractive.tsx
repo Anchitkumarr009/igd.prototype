@@ -35,12 +35,12 @@ export function ProductInteractive({ product }: { product: Product }) {
   const stage = (
     <div className="relative w-full aspect-[3/2]">
       <Image
-        src={product.image}
+        src={product.cutout ?? product.image}
         alt={product.imageAlt}
         fill
         sizes="(min-width: 1024px) 60vw, 100vw"
         priority
-        className="object-cover [mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_75%)]"
+        className={product.cutout ? "object-contain" : "object-cover [mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_75%)]"}
       />
       {spots.map((s, i) => (
         <button

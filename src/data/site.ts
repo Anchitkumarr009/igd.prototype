@@ -212,6 +212,8 @@ export interface Product {
   description: string;
   specs: [ProductSpec, ProductSpec];
   image: string;
+  /** Optional transparent cutout used on the product page hero. */
+  cutout?: string;
   imageAlt: string;
 }
 export interface ProductGroup {
@@ -256,6 +258,7 @@ export const productsSection = {
             { label: "Range", value: "Up to 1,000 km" },
           ],
           image: tile("ig-kal"),
+          cutout: "/images/products/ig-kal/cutout.png",
           imageAlt: "KAL",
         },
       ],
