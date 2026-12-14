@@ -430,7 +430,7 @@ export const platform = {
   id: "platform",
   title: "IG COMMAND PLATFORM",
   tagline: "From sensor to strike in seconds.",
-  integration: "Complete integration: ISR → FPV cueing → Counter-UAS response → Tactical robotics coordination",
+  integration: "Complete integration: ISR → Precision strike → Counter-UAS → Logistics",
   backgroundImage: "/images/home/bg-platform-integration-16x9.webp",
   features: [
     {
@@ -460,10 +460,10 @@ export const platform = {
   ],
   flowTitle: "INTEGRATION FLOW",
   flow: [
-    { icon: "eye" as IconName, title: "DETECT", subtitle: "ISR Surveillance" },
-    { icon: "cpu" as IconName, title: "ANALYZE", subtitle: "AI Processing" },
-    { icon: "target" as IconName, title: "ENGAGE", subtitle: "FPV Response" },
-    { icon: "shield" as IconName, title: "PROTECT", subtitle: "Counter-UAS Shield" },
+    { icon: "eye" as IconName, title: "SENSE", subtitle: "ISR Surveillance" },
+    { icon: "target" as IconName, title: "STRIKE", subtitle: "Precision Strike" },
+    { icon: "shield" as IconName, title: "DEFEND", subtitle: "Counter-UAS Shield" },
+    { icon: "truck" as IconName, title: "SUSTAIN", subtitle: "Logistics Resupply" },
   ],
 };
 
