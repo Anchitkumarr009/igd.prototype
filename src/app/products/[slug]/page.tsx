@@ -4,8 +4,7 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowLeft } from "lucide-react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ScrollSections } from "@/components/kal/ScrollSections";
-import { SmoothScroll } from "@/components/kal/SmoothScroll";
+import { KalProductPage } from "@/components/kal/KalProductPage";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -32,19 +31,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound();
 
   if (product.slug === "ig-kal") {
-    // 3D model and intro video are optional drop-in files; the page falls back to the cutout / image.
-    const pub = (f: string) => existsSync(join(process.cwd(), "public", f));
+    // The 3D model is a drop-in file; without it the viewer shows a labelled illustrative placeholder.
+    const hasModel = existsSync(join(process.cwd(), "public", "models", "ig-kal.glb"));
     return (
       <div className="min-h-screen flex flex-col bg-black text-white">
         <Header />
         <main className="flex-1 pt-16">
-          <SmoothScroll>
-            <ScrollSections
-              product={product}
-              modelUrl={pub("models/kal.glb") ? "/models/kal.glb" : null}
-              videoUrl={pub("videos/kal-intro.mp4") ? "/videos/kal-intro.mp4" : null}
-            />
-          </SmoothScroll>
+          <KalProductPage product={product} modelUrl={hasModel ? "/models/ig-kal.glb" : null} />
         </main>
         <Footer />
       </div>

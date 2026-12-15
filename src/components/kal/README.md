@@ -3,7 +3,7 @@
 Used only on `/products/ig-kal`. Other product pages are unchanged.
 
 ## Assets (all optional, drop-in)
-- `public/models/kal.glb` – currently `KAL_UAV.glb` (3.4 MB, uncompressed; nose on -Z, rotated 90° in `GlbModel` so the nose faces -X). It is auto-centred and scaled to `MODEL_SIZE`.
+- `public/models/ig-kal.glb` – currently `KAL_UAV.glb` (3.4 MB, uncompressed; nose on -Z, rotated 90° in `GlbModel` so the nose faces -X). It is auto-centred and scaled to `MODEL_SIZE`.
   If missing or it fails to load, a built-in 3D stand-in (`ProceduralKal`: delta wing, fuselage, winglets, spinning prop) is shown.
   Without WebGL or with reduced motion the static cutout image is shown.
 - `public/videos/kal-intro.mp4` – looping muted intro clip. If missing, the product image is used.

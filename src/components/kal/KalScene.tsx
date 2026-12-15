@@ -112,20 +112,23 @@ function ProceduralKal() {
 }
 
 /** If the .glb throws while loading or parsing, show the built-in model instead of crashing the scene. */
-class ModelBoundary extends Component<{ children: React.ReactNode }, { failed: boolean }> {
+class ModelBoundary extends Component<{ children: React.ReactNode; onFail?: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail?.();
   }
   render() {
     return this.state.failed ? <ProceduralKal /> : this.props.children;
   }
 }
 
-function KalModel({ modelUrl }: { modelUrl: string | null }) {
+export function KalModel({ modelUrl, onFail }: { modelUrl: string | null; onFail?: () => void }) {
   if (!modelUrl) return <ProceduralKal />;
   return (
-    <ModelBoundary>
+    <ModelBoundary onFail={onFail}>
       <GlbModel url={modelUrl} />
     </ModelBoundary>
   );
@@ -192,7 +195,7 @@ function Rig({
   return <group ref={group}>{children}</group>;
 }
 
-function Lights() {
+export function Lights() {
   return (
     <>
       <ambientLight intensity={0.15} />
