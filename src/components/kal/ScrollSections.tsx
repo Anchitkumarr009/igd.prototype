@@ -141,7 +141,7 @@ export function ScrollSections({
       {/* fixed WebGL stage, visible only while the scroll wrapper is in range */}
       {use3d && (
         <div aria-hidden className={`fixed inset-0 z-0 bg-black transition-opacity duration-500 ${sceneActive ? "opacity-100" : "opacity-0"}`}>
-          <KalScene progress={progress} active={sceneActive} modelUrl={modelUrl} hotspotEls={hotspotEls} mobile={mobile} />
+          <KalScene progress={progress} active={sceneActive && !viewerOpen} modelUrl={modelUrl} hotspotEls={hotspotEls} mobile={mobile} />
         </div>
       )}
 
@@ -329,11 +329,25 @@ export function ScrollSections({
 
       {/* full-screen interactive viewer */}
       {viewerOpen && (
-        <div role="dialog" aria-modal="true" aria-label={`${product.name} interactive view`} className="fixed inset-0 z-[300] bg-white text-black">
+        <div role="dialog" aria-modal="true" aria-label={`${product.name} interactive view`} data-lenis-prevent className="fixed inset-0 z-[300] bg-white text-black">
           <button type="button" onClick={() => setViewerOpen(false)} aria-label="Close interactive view" className="absolute top-5 right-5 z-10 p-2 border border-black/40 hover:bg-black/10">
             <X size={20} />
           </button>
           {webgl ? <KalViewer modelUrl={modelUrl} /> : <Image src={cutout} alt={product.imageAlt} fill sizes="100vw" className="object-contain p-12" />}
+
+          {/* compact spec sheet */}
+          <aside aria-label={`${product.name} specifications`} className="absolute left-5 bottom-5 z-10 w-[min(20rem,calc(100vw-2.5rem))] max-h-[55vh] overflow-y-auto border border-black/20 bg-white/90 backdrop-blur p-4">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-black/50">{product.name} {"//"} Specifications</p>
+            <dl className="mt-3 space-y-2">
+              {(product.details ?? product.specs).map((d) => (
+                <div key={d.label} className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-black/10 pt-2 first:border-t-0 first:pt-0">
+                  <dt className="font-mono text-[10px] uppercase leading-tight text-black/55">{d.label}</dt>
+                  <dd className="text-xs font-semibold leading-tight">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+          <p aria-hidden className="pointer-events-none absolute right-5 bottom-5 font-mono text-[10px] uppercase tracking-widest text-black/40">Drag to rotate · Scroll to zoom</p>
         </div>
       )}
     </>

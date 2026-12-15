@@ -214,6 +214,8 @@ export interface Product {
   image: string;
   /** Optional transparent cutout used on the product page hero. */
   cutout?: string;
+  /** Optional full spec sheet shown in the 3D viewer. */
+  details?: ProductSpec[];
   imageAlt: string;
 }
 export interface ProductGroup {
@@ -259,6 +261,23 @@ export const productsSection = {
           ],
           image: tile("ig-kal"),
           cutout: "/images/products/ig-kal/cutout.png",
+          details: [
+            { label: "Platform Type", value: "Long-range one-way attack drone" },
+            { label: "Range", value: "Up to 1,000 km" },
+            { label: "Endurance", value: "7-8 hours" },
+            { label: "MTOW", value: "200 kg" },
+            { label: "Payload", value: "50 kg high-explosive warhead" },
+            { label: "Speed", value: "Cruise 160 km/h, max 200 km/h" },
+            { label: "Operational Altitude", value: "Up to 5,000 m AMSL" },
+            { label: "Operating Temperature", value: "-20 C to +60 C" },
+            { label: "Day Camera", value: "1920 x 1080" },
+            { label: "Night Camera", value: "640 x 512 thermal" },
+            { label: "Launch / Deployment", value: "Rocket-assisted takeoff / vehicle take off" },
+            { label: "Data Link", value: "Encrypted RF datalink, SATCOM relay option for beyond line of sight" },
+            { label: "Navigation", value: "CRPA antenna-based multi-band GNSS and INS integration" },
+            { label: "IP Rating", value: "IP55" },
+            { label: "EMI / EMC", value: "MIL-STD-461E, MIL-STD-810G" },
+          ],
           imageAlt: "KAL",
         },
       ],

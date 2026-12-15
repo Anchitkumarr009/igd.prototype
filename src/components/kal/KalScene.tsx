@@ -3,6 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Grid, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import { Component, useEffect, useMemo, useRef } from "react";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { ease, HOTSPOTS, KEYFRAMES, MODEL_SIZE, MOBILE_KEYFRAMES, ROTATION_Y, SMOOTHING, type Keyframe } from "./config";
 
@@ -260,11 +261,27 @@ export default function KalScene({
 /* ------------------------------------------------------------------ */
 
 export function KalViewer({ modelUrl }: { modelUrl: string | null }) {
+  const controls = useRef<OrbitControlsImpl>(null);
   return (
-    <Canvas aria-hidden dpr={[1, 2]} camera={{ fov: 35, position: [0, 0.6, 7] }} gl={{ antialias: true, alpha: true }}>
+    // dpr capped lower than the scroll stage: this canvas is full-screen and must hold 60fps while dragging
+    <Canvas aria-hidden dpr={[1, 1.5]} camera={{ fov: 35, position: [0, 0.6, 7] }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "none" }}>
       <Lights />
       <KalModel modelUrl={modelUrl} />
-      <OrbitControls enablePan={false} enableDamping minDistance={3} maxDistance={12} />
+      <OrbitControls
+        ref={controls}
+        enablePan={false}
+        enableDamping
+        dampingFactor={0.07}
+        rotateSpeed={0.8}
+        zoomSpeed={0.7}
+        minDistance={3}
+        maxDistance={12}
+        autoRotate
+        autoRotateSpeed={1.2}
+        onStart={() => {
+          if (controls.current) controls.current.autoRotate = false; // stop idle spin once the user takes over
+        }}
+      />
     </Canvas>
   );
 }
